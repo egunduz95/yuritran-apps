@@ -21,7 +21,7 @@
 <body>
 <main>
 <h1>CarPulse</h1>
-<p class="muted">Son güncelleme / Last updated: 21 Kasım 2026 / November 21, 2026</p>
+<p class="muted">Son güncelleme / Last updated: 23 Aralık 2026 / December 23, 2026</p>
 <nav><a href="#tr">Türkçe</a> · <a href="#en">English</a></nav>
 
 <section id="tr">
@@ -31,8 +31,8 @@
 <h3>Kısaca</h3>
 <ul>
   <li>Hesap açman gerekmez; adın, e-postan veya telefon numaran istenmez.</li>
-  <li>Verilerin telefonunda saklanır. Geliştiriciye ait bir sunucu yoktur, verilerin bize gönderilmez. Yapay zeka önerisini kullanırsan araç özeti aşağıda anlatıldığı gibi Google'a gönderilir.</li>
-  <li>Reklam, analiz veya izleme aracı kullanılmaz; veriler satılmaz.</li>
+  <li>Araç, yolculuk ve bakım kayıtların telefonunda saklanır; geliştiriciye ait bir sunucu yoktur. Yapay zeka önerisini kullanırsan araç özeti aşağıda anlatıldığı gibi Google'a gönderilir.</li>
+  <li>Uygulamayı geliştirmek için Google Analytics for Firebase ile sınırlı kullanım istatistiği toplanır (aşağıda anlatılır). Reklam yoktur, reklam kimliği kullanılmaz, veriler satılmaz.</li>
 </ul>
 
 <h3>Telefonda saklanan veriler</h3>
@@ -54,11 +54,27 @@
 
 <h3>Üçüncü taraflara giden veriler</h3>
 <ul>
-  <li><b>Yapay zeka önerisi (isteğe bağlı):</b> Yalnızca "Yapay zekaya sor"a bastığında, araç kontrol raporunun bir özeti (arıza kodları, sensör ve test sonuçları, son 30 günün sürüş özeti, yaklaşan bakımlar, araç markası/modeli) Google'ın Gemini modeline Firebase AI Logic üzerinden gönderilir. Konum, rota, VIN (şasi numarası) ve araç yazılım kimlikleri gönderilmez. İkinci el araç kontrolünde (alıcı modu) kendi aracına ait geçmiş (yolculuklar, bakım, profil) da gönderilmez. Gelen cevap yalnızca telefonda saklanır. Bu veri Google'ın <a href="https://firebase.google.com/support/privacy">Firebase gizlilik</a> ve <a href="https://ai.google.dev/gemini-api/terms">Gemini API</a> koşullarına tabidir.</li>
+  <li><b>Yapay zeka önerisi (isteğe bağlı):</b> Yalnızca "Yapay zekaya sor"a bastığında, araç kontrol raporunun bir özeti (arıza kodları, sensör ve test sonuçları, son 30 günün sürüş özeti, yaklaşan bakımlar, araç markası/modeli) Google'ın Gemini modeline Firebase AI Logic üzerinden gönderilir. Konum, rota, VIN (şasi numarası) ve araç yazılım kimlikleri gönderilmez. İkinci el araç kontrolünde (alıcı modu) kendi aracına ait geçmiş (yolculuklar, bakım, profil) da gönderilmez. Gelen cevap yalnızca telefonda saklanır. Bu veri Google'ın <a href="https://firebase.google.com/support/privacy">Firebase gizlilik</a> ve <a href="https://ai.google.dev/gemini-api/terms">Gemini API</a> koşullarına tabidir. İstekler Gemini API'nin ücretsiz katmanından geçtiğinde Google, bu koşullar gereği gönderilen özeti ve cevabı kendi ürünlerini geliştirmek için kullanabilir; bu nedenle özette adın, iletişim bilgin, konumun veya VIN bulunmaz.</li>
+  <li><b>Lamba fotoğrafı (isteğe bağlı, Android):</b> "Bu lamba ne?" ekranında fotoğraf çektiğinde ya da seçtiğinde, küçültülmüş fotoğraf ikaz lambasını tanımak için Firebase AI Logic üzerinden Google'ın Gemini modeline gönderilir. CarPulse fotoğrafı saklamaz; kamerayla çekilen geçici kopya hemen silinir. Yukarıdaki Firebase ve Gemini API koşulları fotoğraf için de geçerlidir; ücretsiz katmanda Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir. Fotoğrafta kişi, plaka veya belge bulundurma.</li>
+  <li><b>Araç sağlık kartı (isteğe bağlı, Android):</b> Yalnızca paylaş düğmesine bastığında, araç markası/motoru/yılı ve tarama sonucunu içeren bir görsel telefonda oluşturulur ve seçtiğin uygulamaya verilir. Şasi numarası, plaka ve konum içermez.</li>
   <li><b>CarPulse Pro satın alma (isteğe bağlı):</b> Abonelik, ömür boyu ya da 24 saatlik Pro satın alımları Google Play üzerinden yapılır; ödeme bilgilerin Google tarafından işlenir, bize ulaşmaz. Satın alma durumunu doğrulamak için RevenueCat kullanılır: RevenueCat rastgele oluşturulan anonim bir kullanıcı kimliğini, satın alma geçmişini (ürün, tarih, işlem kimliği) ve cihaz/uygulama sürümü gibi teknik bilgileri işler. Araç verilerin, konumun ve adın RevenueCat'e gönderilmez. Ayrıntılar: <a href="https://www.revenuecat.com/privacy">RevenueCat gizlilik politikası</a>. Abonelikler dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir; Google Play → Ödemeler ve abonelikler bölümünden yönetebilir veya iptal edebilirsin.</li>
+  <li><b>Kullanım istatistikleri (Google Analytics for Firebase):</b> Hangi özelliklerin kullanıldığını ve nerede sorun yaşandığını anlamak için toplanır. Gönderilenler: açılan ekranlar; adaptöre bağlanma denemesi ve sonucu (bağlantı türü, hata türü); arıza kodu okuma (yalnızca kod sayısı) ve silme; yolculuğun başlaması ve bitmesi (süre ve mesafe yalnızca aralık olarak, ör. 5–20 km); bakım kaydı ekleme; yapay zeka önerisi ve demo kullanımı; ücretsiz taramanın kullanılması, lamba fotoğrafının sonucu (tanındı/tanınmadı/hata), sağlık kartı paylaşımı ve puan isteği (içerikleri olmadan); Pro ekranının nereden açıldığı; Pro ekranı, satın alınan plan türü ve Pro'nun açık olup olmadığı. Firebase ayrıca rastgele bir uygulama örneği kimliği, cihaz modeli, işletim sistemi ve uygulama sürümü, dil, oturum bilgisi, IP adresinden çıkarılan yaklaşık konum (ülke/şehir) ve uygulama içi satın alma bilgisini (ürün, fiyat) işleyebilir. <b>Gönderilmeyenler:</b> ad, e-posta, VIN, plaka, GPS konumu veya rota, arıza kodlarının kendisi, OBD'den okunan değerler, adaptör adı/adresi ve yazdığın metinler. Reklam kimliği (AD_ID) toplanmaz; veriler reklam için kullanılmaz. Uygulama verilerini temizlemek veya uygulamayı kaldırmak bu kimliği sıfırlar. Ayrıntılar: <a href="https://firebase.google.com/support/privacy">Firebase gizlilik</a>, <a href="https://policies.google.com/privacy">Google gizlilik politikası</a>.</li>
+  <li><b>Uzaktan yapılandırma (Firebase Remote Config):</b> Yapay zeka hizmetinin ayarlarını uygulama güncellemesi gerektirmeden değiştirebilmek için uygulama açılışta Firebase'den ayar alır. Bu sırada rastgele bir Firebase kurulum kimliği ve uygulama sürümü gibi teknik bilgiler işlenir; araç verisi veya kişisel bilgi gönderilmez.</li>
   <li><b>Uygulama doğrulama (Firebase App Check):</b> Yapay zeka isteklerinin gerçek CarPulse uygulamasından geldiğini doğrulamak için Google Play Integrity kullanılır. Bu doğrulama cihaz ve uygulama bütünlüğü bilgisini Google'a iletir; kişisel bilgi veya araç verisi içermez.</li>
   <li><b>Harita:</b> Yolculuk rotası gösterilirken harita görselleri OpenStreetMap sunucularından indirilir; bu sırada bu sunucular IP adresini görebilir. Rota bilgisi gönderilmez.</li>
   <li><b>Bağlı araç hesabı (isteğe bağlı):</b> Ayarlar'da kendin bir sunucu adresi girersen, araç verisi o adresten okunur. Bu sunucuyu sen seçersin.</li>
+</ul>
+
+<h3>iPhone (iOS) sürümü</h3>
+<p>Yukarıdakiler iPhone sürümü için de geçerlidir; aşağıdaki farklar dışında:</p>
+<ul>
+  <li><b>Satın almalar:</b> Pro satın alımları Apple App Store üzerinden (uygulama içi satın alma) yapılır; ödeme bilgilerin Apple tarafından işlenir, bize ulaşmaz. RevenueCat kullanılmaz. Abonelikler dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir; Ayarlar → [adın] → Abonelikler bölümünden yönetebilir veya iptal edebilirsin.</li>
+  <li><b>Kullanım istatistikleri:</b> iPhone sürümünde Google Analytics for Firebase kullanılmaz.</li>
+  <li><b>Uygulama doğrulama:</b> Firebase App Check, Google Play Integrity yerine Apple App Attest ile çalışır; kişisel bilgi veya araç verisi içermez.</li>
+  <li><b>Harita:</b> Rota haritası Apple Haritalar (MapKit) ile gösterilir; harita görselleri Apple sunucularından indirilir.</li>
+  <li><b>İzinler:</b> Bluetooth (OBD adaptörü), yerel ağ (Wi-Fi OBD adaptörü), konum (rota ve hız; otomatik başlatma açıksa uygulama arka plandayken de), hareket ve fitness (sert hızlanma, fren ve viraj tespiti) ve bildirimler. Konum ve hareket verisi yalnızca telefonda saklanır.</li>
+  <li><b>Yedekleme:</b> Android yedeklemesi yerine, açıksa iCloud/iPhone yedeği uygulama verisini kendi Apple hesabındaki yedeğe dahil edebilir; bu yedek Apple tarafından yönetilir.</li>
+  <li>Android Auto ve ön plan hizmeti iPhone sürümünde yoktur.</li>
 </ul>
 
 <h3>Çocuklar</h3>
@@ -75,8 +91,8 @@
 <h3>In short</h3>
 <ul>
   <li>No account is needed; the app never asks for your name, email or phone number.</li>
-  <li>Your data stays on your phone. There is no developer server and your data is not sent to us. If you use AI advice, a vehicle summary is sent to Google as described below.</li>
-  <li>No ads, analytics or tracking tools are used; data is never sold.</li>
+  <li>Your vehicle, trip and maintenance records stay on your phone; there is no developer server. If you use AI advice, a vehicle summary is sent to Google as described below.</li>
+  <li>Limited usage statistics are collected with Google Analytics for Firebase to improve the app (described below). There are no ads, no advertising ID is used, and data is never sold.</li>
 </ul>
 
 <h3>Data stored on your phone</h3>
@@ -98,11 +114,27 @@
 
 <h3>Data sent to third parties</h3>
 <ul>
-  <li><b>AI advice (optional):</b> Only when you tap "Ask AI", a summary of the inspection report (trouble codes, sensor and test results, a summary of the last 30 days of driving, upcoming maintenance, car make/model) is sent to Google's Gemini model through Firebase AI Logic. Location, routes, the VIN and vehicle software IDs are never sent. In the used-car check (buyer mode), your own car's history (trips, maintenance, profile) is not sent either. The answer is stored only on your phone. This data is subject to Google's <a href="https://firebase.google.com/support/privacy">Firebase privacy</a> and <a href="https://ai.google.dev/gemini-api/terms">Gemini API</a> terms.</li>
+  <li><b>AI advice (optional):</b> Only when you tap "Ask AI", a summary of the inspection report (trouble codes, sensor and test results, a summary of the last 30 days of driving, upcoming maintenance, car make/model) is sent to Google's Gemini model through Firebase AI Logic. Location, routes, the VIN and vehicle software IDs are never sent. In the used-car check (buyer mode), your own car's history (trips, maintenance, profile) is not sent either. The answer is stored only on your phone. This data is subject to Google's <a href="https://firebase.google.com/support/privacy">Firebase privacy</a> and <a href="https://ai.google.dev/gemini-api/terms">Gemini API</a> terms. When requests go through the Gemini API's free tier, Google may use the summary and the answer to improve its products under those terms; the summary therefore never contains your name, contact details, location or VIN.</li>
+  <li><b>Warning light photo (optional, Android):</b> When you take or choose a photo on the "What's this light?" screen, a reduced copy is sent to Google's Gemini model through Firebase AI Logic to recognise the warning light. CarPulse does not keep the photo; the temporary camera copy is deleted immediately. The Firebase and Gemini API terms above also apply to the photo; on the free tier, Google may use submitted content to improve its products. Keep people, plates and documents out of the picture.</li>
+  <li><b>Vehicle health card (optional, Android):</b> Only when you tap share, an image with the car's make/engine/year and the scan result is created on your phone and handed to the app you choose. It contains no VIN, plate or location.</li>
   <li><b>CarPulse Pro purchases (optional):</b> Subscriptions, lifetime and 24-hour Pro purchases are made through Google Play; your payment details are handled by Google and never reach us. Purchase status is verified with RevenueCat, which processes a randomly generated anonymous user ID, purchase history (product, date, transaction ID) and technical information such as device and app version. Your vehicle data, location and name are never sent to RevenueCat. Details: <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a>. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel them in Google Play → Payments &amp; subscriptions.</li>
+  <li><b>Usage statistics (Google Analytics for Firebase):</b> Collected to understand which features are used and where problems occur. Sent: screens opened; adapter connection attempts and results (connection type, error type); reading trouble codes (only the number of codes) and clearing them; trip start and end (duration and distance only as ranges, e.g. 5–20 km); adding a maintenance item; use of the free scan, the outcome of a light photo (recognised/not/error), health card sharing and rating requests (without their content); where the Pro screen was opened from; use of AI advice and demo mode; the Pro screen, the type of plan purchased and whether Pro is active. Firebase may also process a random app-instance ID, device model, operating system and app version, language, session information, approximate location (country/city) derived from the IP address, and in-app purchase information (product, price). <b>Never sent:</b> name, email, VIN, licence plate, GPS location or routes, the trouble codes themselves, values read over OBD, the adapter's name or address, and any text you type. The advertising ID (AD_ID) is not collected, and the data is not used for advertising. Clearing the app's data or uninstalling the app resets this ID. Details: <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>, <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+  <li><b>Remote configuration (Firebase Remote Config):</b> When the app starts, it fetches settings from Firebase so the AI service can be adjusted without an app update. This processes a random Firebase installation ID and technical information such as the app version; no vehicle or personal data is sent.</li>
   <li><b>App verification (Firebase App Check):</b> Google Play Integrity is used to verify that AI requests come from the genuine CarPulse app. This check sends device and app integrity information to Google; it contains no personal or vehicle data.</li>
   <li><b>Map:</b> When a trip route is shown, map images are downloaded from OpenStreetMap servers, which can see your IP address. The route itself is not sent.</li>
   <li><b>Connected car account (optional):</b> If you enter a server address in Settings, vehicle data is read from that address. You choose this server.</li>
+</ul>
+
+<h3>iPhone (iOS) version</h3>
+<p>Everything above also applies to the iPhone version, except for the following:</p>
+<ul>
+  <li><b>Purchases:</b> Pro purchases are made through the Apple App Store (in-app purchase); your payment details are handled by Apple and never reach us. RevenueCat is not used. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel them in Settings → [your name] → Subscriptions.</li>
+  <li><b>Usage statistics:</b> Google Analytics for Firebase is not used in the iPhone version.</li>
+  <li><b>App verification:</b> Firebase App Check uses Apple App Attest instead of Google Play Integrity; it contains no personal or vehicle data.</li>
+  <li><b>Map:</b> The route map is shown with Apple Maps (MapKit); map images are downloaded from Apple's servers.</li>
+  <li><b>Permissions:</b> Bluetooth (OBD adapter), local network (Wi-Fi OBD adapter), location (route and speed; also while the app is in the background if auto start is on), motion &amp; fitness (detecting harsh acceleration, braking and cornering) and notifications. Location and motion data are stored only on your phone.</li>
+  <li><b>Backup:</b> Instead of Android backup, iCloud/iPhone backup (if turned on) may include the app's data in the backup in your own Apple account; that backup is managed by Apple.</li>
+  <li>Android Auto and the foreground service do not exist in the iPhone version.</li>
 </ul>
 
 <h3>Children</h3>
