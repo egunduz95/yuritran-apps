@@ -43,14 +43,14 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1B6B57" d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5L12,1z"/><path fill="#fff" d="M10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/></svg>
   <div>
     <h1>PureFrame Gizlilik Politikası</h1>
-    <div class="muted">Yürürlük: 4 Aralık 2026 · Uygulama: com.yuritran.pureframe</div>
+    <div class="muted">Yürürlük: 23 Aralık 2026 · Uygulama: com.yuritran.pureframe</div>
   </div>
 </div>
 <nav class="langs" aria-label="Dil"><a href="#tr">Türkçe</a><a href="#en">English</a><a href="#ar">العربية</a></nav>
 
 <section id="tr">
 <div class="sum">
-<strong>Kısaca:</strong> PureFrame hesap açmanızı zorunlu tutmaz; konum veya reklam kimliği istemez, ad ve e-posta yalnızca isteğe bağlı Google ile girişte alınır; reklam göstermez ve veri satmaz. Ses ve görüntü analizi yalnızca telefonda yapılır. Sunucuya gönderilen tek şey, kullanıcıların eklediği ve oyladığı <em>işaretlerdir</em> (hangi videonun hangi saniyesi, hangi kategori).
+<strong>Kısaca:</strong> PureFrame hesap açmanızı zorunlu tutmaz; konum veya reklam kimliği istemez, ad ve e-posta yalnızca isteğe bağlı Google ile girişte alınır; reklam göstermez ve veri satmaz. Ses ve görüntü analizi yalnızca telefonda yapılır. Sunucumuza kullanıcıların eklediği ve oyladığı <em>işaretler</em> (hangi videonun hangi saniyesi, hangi kategori) ve yalnızca ebeveyn telefonu eşleştirilirse günlük sayılar gönderilir.
 </div>
 
 <h2>1. Toplanan veriler</h2>
@@ -61,6 +61,7 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <tr><td>İsteğe bağlı Google ile giriş: Google hesabınızın adı ve e-posta adresi</td><td>Yalnızca "Google ile giriş yap" seçildiğinde</td><td>Supabase Auth; işaretleri ve oyları hesabınıza bağlamak için kullanılır, başka kullanıcılara gösterilmez</td></tr>
 <tr><td>İşaret: video anahtarı (başlık, kanal ve uygulama adından üretilen tek yönlü özet), işaretlenen videonun başlığı, kanal adı ve uygulama adı, başlangıç ve bitiş saniyesi, kategori, kaynak (uygulama, tarayıcı eklentisi veya yapay zekâ), oy sayaçları, oluşturma zamanı</td><td>Kullanıcı ya da isteğe bağlı yapay zekâ dinleme bir işaret eklediğinde (yalnızca işaretlenen videolar; izlediğiniz diğer videolar gönderilmez)</td><td>Supabase (Asya – Tokyo)</td></tr>
 <tr><td>Cihaz özeti: Android'in bu uygulamaya verdiği cihaz kimliğinden üretilen tek yönlü özet (kimliğin kendisi gönderilmez)</td><td>İlk işaret veya oyda</td><td>Supabase; yalnızca her cihazın tek oy vermesini sağlamak için kullanılır</td></tr>
+<tr><td>Ebeveyn telefonu eşleştirmesi: iki telefonun anonim (veya Google ile giriş yapılmışsa hesap) kimliği, yazılırsa çocuğun adı, sansürlenen kelime, sahne, site ve uygulama sınırlarının günlük sayısı, hangi korumanın ne zaman kapatıldığı, telefonun son bağlantı zamanı</td><td>Yalnızca iki telefon kodla eşleştirildiğinde</td><td>Supabase; yalnızca eşleştirilen ebeveyn telefonu görür. Video adı, kelime veya site adı gönderilmez. 60 günden eski kayıtlar sonraki bildirimlerde silinir; eşleştirme bitirilince tümü silinir</td></tr>
 <tr><td>Oy: cihaz özeti, oy değeri (doğru/yanlış), zaman</td><td>Oy verildiğinde</td><td>Supabase; başka kullanıcılar okuyamaz</td></tr>
 </tbody>
 </table>
@@ -71,8 +72,11 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <li>Ayarlar, yaş profili, kategori tercihleri ve ebeveyn PIN'inin tek yönlü özeti (PIN'in kendisi saklanmaz).</li>
 <li>"Son olaylar" listesi (zaman, uygulama, kategori, yapılan işlem, videonun başlığı ve hesap adı; en fazla 100 kayıt).</li>
 <li>Engellenen hesaplar listesi (uygulama ve hesap adı) ve uygulama dili seçimi.</li>
+<li>Onaylı kanallar, uygulama sınırları ve sınırlanan uygulamaların kullanım süresi, eklenen veya çıkarılan kelimeler, son biplenen en fazla 15 kelime ve günlük sayılar (sayılar yalnızca ebeveyn telefonu eşleştirilirse gönderilir).</li>
+<li>PIN girilmeden Android ayarlarından kapatılan korumaların listesi (hangi koruma, ne zaman); ebeveyn "Gördüm" deyince silinir.</li>
 <li>İndirilen konuşma modelleri ve PureFrame oynatıcısında açılan dosyaların analizi.</li>
 <li>İsteğe bağlı yapay zekâ dinleme sırasında yakalanan ses: telefonda yazıya dökülür ve hemen atılır; ses kaydı tutulmaz ve hiçbir yere gönderilmez.</li>
+<li>Aynı özellik açıkken ve "Müstehcen görüntüyü otomatik kapat" seçiliyken ekran görüntüsü: telefondaki modelle saniyede yaklaşık iki kez incelenir ve hemen atılır; kaydedilmez ve hiçbir yere gönderilmez. Yalnızca sansürlenen videonun tek yönlü özeti, saniyesi ve kategorisi telefonda tutulur.</li>
 </ul>
 
 <h2>3. İzinler ve neden gerektikleri</h2>
@@ -83,7 +87,10 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <tr><td>Bildirim erişimi</td><td>Hangi videonun hangi saniyede oynadığını medya oturumundan okumak ve gerektiğinde ileri sarmak. Bildirimlerin içeriği okunmaz ve saklanmaz.</td></tr>
 <tr><td>Diğer uygulamaların üzerinde gösterme</td><td>İşaretli sahnelerin üstünü kapatmak ve kısa uyarılar göstermek.</td></tr>
 <tr><td>Ön plan hizmeti ve bildirimler</td><td>Koruma açıkken çalışmayı sürdürmek ve kalıcı durum bildirimi göstermek.</td></tr>
-<tr><td>Ekran/ses yakalama ve mikrofon (yalnızca "Yapay zekâ dinleme" açılırsa)</td><td>Diğer uygulamalarda çalan video sesini telefonda yazıya döküp küfür içeren anları bulmak. Android her oturumda ayrıca onay ister; kullanıcı istediği an durdurabilir.</td></tr>
+<tr><td>Ekran/ses yakalama ve mikrofon (yalnızca "Yapay zekâ dinleme" açılırsa)</td><td>Diğer uygulamalarda çalan video sesini telefonda yazıya döküp küfür içeren anları bulmak ve ekrandaki müstehcen sahneleri telefonda tanıyıp kapatmak. Android her oturumda ayrıca onay ister; kullanıcı istediği an durdurabilir.</td></tr>
+<tr><td>Kullanım erişimi (yalnızca uygulama sınırı konursa)</td><td>Hangi uygulamanın açık olduğunu görmek ve sınırlanan uygulamaların süresini saymak. Bu bilgi telefondan çıkmaz.</td></tr>
+<tr><td>VPN izni (yalnızca "Uygunsuz site engeli" açılırsa)</td><td>Yalnızca site adı sorgularını telefonda süzmek. Diğer internet trafiği bu VPN'den geçmez, uzak bir sunucuya yönlendirilmez, izlenmez ve saklanmaz.</td></tr>
+<tr><td>Cihaz yöneticisi (yalnızca "Silme koruması" açılırsa)</td><td>Yalnızca uygulamanın kolayca silinmesini önlemek. Telefon üzerinde başka bir yetki kullanılmaz; istendiği an kapatılabilir.</td></tr>
 <tr><td>İnternet</td><td>İşaretleri almak/göndermek ve konuşma modellerini indirmek.</td></tr>
 <tr><td>Açılışta başlatma</td><td>Ebeveyn korumayı açık bıraktıysa telefon yeniden başlayınca korumayı sürdürmek.</td></tr>
 </tbody>
@@ -93,23 +100,18 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <ul>
 <li><strong>Supabase</strong> (veritabanı ve oturum): işaret ve oyların saklanması. <a href="https://supabase.com/privacy">Supabase gizlilik politikası</a>.</li>
 <li><strong>Google ile giriş</strong> (isteğe bağlı): kimlik doğrulama Google hesabınızla yapılır.</li>
+<li><strong>Cloudflare</strong> (yalnızca "Uygunsuz site engeli" açılırsa): telefonda açılan sitelerin adları, engellenip engellenmeyeceğini öğrenmek için şifreli olarak Cloudflare'in aile çözümleyicisine sorulur; sunucu IP adresini görebilir. PureFrame bu adları saklamaz. <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare çözümleyici gizliliği</a>.</li>
+<li><strong>huggingface.co</strong>: gelişmiş konuşma modelleri Wi-Fi'da kendiliğinden veya "İndir"e basıldığında buradan indirilir; sunucu standart olarak IP adresini görebilir.</li>
 <li><strong>alphacephei.com</strong>: Vosk konuşma modelleri yalnızca kullanıcı "İndir"e bastığında buradan indirilir; bu sırada sunucu standart olarak IP adresini görebilir.</li>
 </ul>
 <p>PureFrame reklam, analiz veya izleme SDK'sı içermez.</p>
 
 <h2>5. Çocuklar</h2>
-<p>PureFrame ebeveynlerin kullanması için tasarlanmıştır; kurulumu, ayarları ve PIN'i ebeveyn yönetir. Uygulama çocuklardan ad, e-posta, konum veya iletişim bilgisi gibi kişisel bilgi toplamaz ve reklam göstermez.</p>
+<p>PureFrame ebeveynlerin kullanması için tasarlanmıştır; kurulumu, ayarları ve PIN'i ebeveyn yönetir. Uygulama çocuklardan e-posta, konum veya iletişim bilgisi istemez ve reklam göstermez. Ebeveyn, telefonları eşleştirirken isterse çocuğun adını yazabilir; bu ad yalnızca kendi telefonunda gösterilir. Eşleştirmenin açık olduğunu çocuğunuza söylemenizi öneririz.</p>
 
 <h2>6. Saklama ve silme</h2>
-<p>İşaretler ve oylar topluluğun yararına süresiz tutulur ve kişiyle ilişkilendirilmez. Uygulamayı kaldırmak telefondaki tüm verileri siler. Anonim kimliğinizle verilmiş oyların silinmesini istiyorsanız aşağıdaki adrese yazabilirsiniz.</p>
+<p>İşaretler ve oylar topluluğun yararına süresiz tutulur ve kişiyle ilişkilendirilmez. Eşleştirme verileri, iki telefondan birinde eşleştirme bitirilince sunucudan silinir; uygulamayı silmeden önce eşleştirmeyi bitirin. Uygulamayı kaldırmak telefondaki tüm verileri siler. Hesabınızı ve sunucudaki verilerinizi uygulamada Ayarlar → Hesap → "Hesabı ve verileri sil" ile silebilirsiniz. Uygulama yüklü değilse <a href="delete-account.html">silme sayfasını</a> kullanın. Başkalarının oyladığı işaretler sizinle bağı kaldırılarak kalır.</p>
 
-<h2 id="hesap-silme">Hesap ve veri silme</h2>
-<p>PureFrame (geliştirici: YuritranTech) Google ile girişte oluşturulan hesabın ve ona bağlı verilerin silinmesini destekler.</p>
-<ol>
-<li>Hesabınızla aynı Google adresinden <a href="mailto:yuritrantech@gmail.com?subject=PureFrame%20hesap%20silme">yuritrantech@gmail.com</a> adresine "PureFrame hesap silme" konulu bir e-posta gönderin.</li>
-<li>Talebiniz en geç 30 gün içinde işlenir ve size e-postayla bildirilir.</li>
-</ol>
-<p><strong>Silinenler:</strong> hesap kaydı (ad, e-posta, Google kimliği), hesaba bağlı oylar ve cihaz eşleşmesi.<br><strong>Saklananlar:</strong> eklediğiniz işaretler (video, saniye aralığı, kategori) topluluk yararına kalır; kişiyle ilişkisi kaldırılır. Telefondaki tüm veriler uygulamayı kaldırınca silinir.</p>
 <h2>7. Güvenlik</h2>
 <p>Sunucuya giden tüm bağlantılar şifrelidir. Veritabanı kuralları her cihazın bir işarete yalnızca bir oy vermesine izin verir ve başkalarının oylarını okumayı engeller.</p>
 
@@ -121,7 +123,7 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <section id="en" lang="en">
 <h2>PureFrame Privacy Policy (English)</h2>
 <div class="sum">
-<strong>In short:</strong> PureFrame does not require an account and never asks for location or an advertising ID; a name and email are used only if you choose to sign in with Google. It shows no ads and sells no data. Audio and video analysis happens only on the phone. The only data sent to a server are the <em>flags</em> users add and vote on (which video, which seconds, which category).
+<strong>In short:</strong> PureFrame does not require an account and never asks for location or an advertising ID; a name and email are used only if you choose to sign in with Google. It shows no ads and sells no data. Audio and video analysis happens only on the phone. Our server receives the <em>flags</em> users add and vote on (which video, which seconds, which category) and, only if a parent’s phone is linked, daily counts.
 </div>
 <h3>Data we collect</h3>
 <ul>
@@ -129,6 +131,7 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <li><strong>Optional Google sign-in:</strong> your Google account name and email address, only if you choose "Sign in with Google". Stored by Supabase Auth to keep your flags and votes with your account; never shown to other users.</li>
 <li><strong>Flags:</strong> a video key (a one-way hash of the video title, channel and app name), the flagged video's title, channel and app name, start and end second, category, source (app, browser extension or AI), vote counters and creation time. Only videos you flag are sent, never the other videos you watch. Stored in Supabase (Asia – Tokyo).</li>
 <li><strong>Device hash:</strong> a one-way hash of the device ID Android gives this app (the ID itself is never sent). It is used only so that each phone gets one vote per flag, even after reinstalling.</li>
+<li><strong>Parent’s phone link</strong> (only if two phones are linked with a code): the anonymous (or, if signed in with Google, account) ID of both phones, the child’s name if entered, daily counts of censored words, scenes, sites and app limits, which protection was switched off and when, and when the phone was last connected. Only the linked parent’s phone can see them. No video names, words or site names are sent. Records older than 60 days are deleted with later reports; ending the link deletes everything.</li>
 <li><strong>Votes:</strong> device hash, value (right/wrong) and time. Other users cannot read them.</li>
 </ul>
 <p>The video key does not reveal the title or the viewer; it is the same for everyone who watches that video. Opening a video makes one read request with this key to fetch its flags; no watch history is stored.</p>
@@ -137,19 +140,20 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <li>Settings, age profile, category choices and a one-way hash of the parent PIN (the PIN itself is not stored).</li>
 <li>The "Recent events" list (time, app, category, action, video title and account name; at most 100 entries).</li>
 <li>The blocked accounts list (app and account name) and the chosen app language.</li>
+<li>Approved channels, app limits and the time spent in limited apps, words added or removed, the last bleeped words (at most 15) and daily counts (counts are sent only if a parent’s phone is linked).</li>
+<li>A list of protections switched off in Android settings without the PIN (which one, when); cleared when the parent taps "Got it".</li>
 <li>Downloaded speech models and analysis of files opened in PureFrame's player.</li>
 <li>Audio captured by the optional AI listening feature is transcribed on the phone and discarded at once; no recording is kept or sent.</li>
+<li>While that feature runs and "Cover explicit pictures automatically" is on, the screen image is checked about twice a second by a model on the phone and discarded at once; it is never saved or sent. Only a one-way hash of the censored video, the seconds and the category are kept on the phone.</li>
 </ul>
 <h3>Permissions</h3>
-<p><strong>Accessibility service</strong> (only if "Instagram, TikTok support" is turned on) reads, only in short-video apps (Instagram, TikTok, Facebook, Snapchat, X, Likee, Kwai, Pinterest), the account name and caption of the video on screen to know which video is playing, and swipes to the next video when a scene must be skipped. Nothing is read in other apps; what is read is not stored, and a video's title and account are sent only with a flag you submit. <strong>Notification access</strong> reads which video is playing and at which second from the media session (and can seek); notification contents are not read or stored. <strong>Display over other apps</strong> covers flagged scenes and shows short notices. <strong>Foreground service and notifications</strong> keep protection running. <strong>Screen/audio capture and microphone</strong> are used only if "AI listening" is turned on, to transcribe video sound from other apps on the phone; Android asks every session and it can be stopped any time. <strong>Internet</strong> fetches/sends flags and downloads models. <strong>Run at startup</strong> restores protection after a reboot if the parent left it on.</p>
+<p><strong>Accessibility service</strong> (only if "Instagram, TikTok support" is turned on) reads, only in short-video apps (Instagram, TikTok, Facebook, Snapchat, X, Likee, Kwai, Pinterest), the account name and caption of the video on screen to know which video is playing, and swipes to the next video when a scene must be skipped. Nothing is read in other apps; what is read is not stored, and a video's title and account are sent only with a flag you submit. <strong>Notification access</strong> reads which video is playing and at which second from the media session (and can seek); notification contents are not read or stored. <strong>Display over other apps</strong> covers flagged scenes and shows short notices. <strong>Foreground service and notifications</strong> keep protection running. <strong>Screen/audio capture and microphone</strong> are used only if "AI listening" is turned on, to transcribe video sound from other apps and recognize explicit scenes on the screen, all on the phone; Android asks every session and it can be stopped any time. <strong>Device admin</strong> is used only if "Uninstall protection" is turned on, to make the app harder to remove; it uses no other power over the phone and can be turned off any time. <strong>Usage access</strong> is used only if an app limit is set, to see which app is open and count the time of limited apps; this never leaves the phone. <strong>VPN permission</strong> is used only if "Adult site blocker" is turned on, to filter site-name lookups on the phone; no other traffic enters this VPN, and nothing is monitored, stored or sent through a remote server. <strong>Internet</strong> fetches/sends flags and downloads models. <strong>Run at startup</strong> restores protection after a reboot if the parent left it on.</p>
 <h3>Third parties</h3>
-<p>Supabase (database and auth) stores flags and votes (<a href="https://supabase.com/privacy">Supabase privacy</a>). Vosk speech models are downloaded from alphacephei.com only when you tap Download, which exposes your IP address to that server. PureFrame contains no advertising, analytics or tracking SDKs.</p>
+<p>Supabase (database and auth) stores flags and votes (<a href="https://supabase.com/privacy">Supabase privacy</a>). Vosk speech models are downloaded from alphacephei.com only when you tap Download; advanced speech models are downloaded from huggingface.co automatically on Wi-Fi or when you tap Download. Both servers can see your IP address. Only if you turn on "Adult site blocker", the names of sites opened on the phone are looked up, encrypted, at Cloudflare's family resolver (<a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare resolver privacy</a>); PureFrame does not store them. PureFrame contains no advertising, analytics or tracking SDKs.</p>
 <h3>Children</h3>
-<p>PureFrame is designed for parents, who set it up and control its settings and PIN. It collects no personal information such as name, email, location or contact details from children and shows no ads.</p>
+<p>PureFrame is designed for parents, who set it up and control its settings and PIN. It does not ask children for an email, location or contact details and shows no ads. When linking phones, a parent may enter the child’s name; it is shown only on the parent’s own phone. We recommend telling your child that the link is on.</p>
 <h3>Retention, deletion, security</h3>
-<p>Flags and votes are kept indefinitely for the community and are not linked to a person. Uninstalling the app deletes all on-device data. To ask for deletion of votes made with your anonymous ID, write to the address below. All connections are encrypted; database rules allow one vote per device per flag and block reading other people's votes.</p>
-<h3 id="account-deletion">Account and data deletion</h3>
-<p>PureFrame (developer: YuritranTech) lets you delete the account created with Google sign-in and its data: email <a href="mailto:yuritrantech@gmail.com?subject=PureFrame%20account%20deletion">yuritrantech@gmail.com</a> from the same Google address with the subject "PureFrame account deletion". Requests are completed within 30 days. <strong>Deleted:</strong> the account record (name, email, Google ID), its votes and device link. <strong>Kept:</strong> flags you added (video, seconds, category) remain for the community with the link to you removed. Uninstalling deletes all on-device data.</p>
+<p>Flags and votes are kept indefinitely for the community and are not linked to a person. Link data is deleted from the server when either phone ends the link; end it before uninstalling. Uninstalling the app deletes all on-device data. You can delete your account and server data in the app under Settings → Account → "Delete account and data", or without the app through the <a href="delete-account.html">deletion page</a>. Flags that others voted on stay, no longer linked to you. All connections are encrypted; database rules allow one vote per device per flag and block reading other people's votes.</p>
 <h3>Changes and contact</h3>
 <p>Updates will be published on this page with a new effective date. Contact: <a href="mailto:yuritrantech@gmail.com">yuritrantech@gmail.com</a></p>
 </section>
@@ -157,7 +161,7 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <section id="ar" lang="ar" dir="rtl">
 <h2>سياسة الخصوصية لتطبيق PureFrame (العربية)</h2>
 <div class="sum">
-<strong>باختصار:</strong> لا يشترط PureFrame إنشاء حساب ولا يطلب الموقع أو المعرّف الإعلاني، ولا يُستخدم الاسم والبريد الإلكتروني إلا عند اختيار تسجيل الدخول باستخدام Google، ولا يعرض إعلانات ولا يبيع البيانات. يتم تحليل الصوت والصورة على الهاتف فقط. البيانات الوحيدة التي تُرسل إلى الخادم هي <em>العلامات</em> التي يضيفها المستخدمون ويصوّتون عليها (أي فيديو، أي ثوانٍ، أي فئة).
+<strong>باختصار:</strong> لا يشترط PureFrame إنشاء حساب ولا يطلب الموقع أو المعرّف الإعلاني، ولا يُستخدم الاسم والبريد الإلكتروني إلا عند اختيار تسجيل الدخول باستخدام Google، ولا يعرض إعلانات ولا يبيع البيانات. يتم تحليل الصوت والصورة على الهاتف فقط. يتلقى خادمنا <em>العلامات</em> التي يضيفها المستخدمون ويصوّتون عليها (أي فيديو، أي ثوانٍ، أي فئة)، وأعدادًا يومية فقط عند ربط هاتف أحد الوالدين.
 </div>
 <h3>البيانات التي نجمعها</h3>
 <ul>
@@ -165,18 +169,17 @@ section[dir=rtl]{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17.5px}
 <li><strong>تسجيل الدخول الاختياري باستخدام Google:</strong> اسم حسابك في Google وبريدك الإلكتروني، فقط إذا اخترت تسجيل الدخول. يحفظهما Supabase Auth لربط علاماتك وأصواتك بحسابك، ولا يُعرضان لمستخدمين آخرين.</li>
 <li><strong>العلامات:</strong> مفتاح الفيديو (ملخّص أحادي الاتجاه لعنوان الفيديو والقناة واسم التطبيق)، وثانية البداية والنهاية، والفئة، والمصدر (مستخدم أو ذكاء اصطناعي)، وعنوان الفيديو المُعلَّم واسم القناة والتطبيق، وعدّادات الأصوات، ووقت الإنشاء. لا يُرسل إلا الفيديو الذي تضع عليه علامة. تُخزَّن في Supabase (آسيا – طوكيو).</li>
 <li><strong>بصمة الجهاز:</strong> ملخّص أحادي الاتجاه لمعرّف الجهاز الذي يمنحه Android لهذا التطبيق (لا يُرسَل المعرّف نفسه)، ويُستخدم فقط لضمان صوت واحد لكل جهاز.</li>
+<li><strong>ربط هاتف أحد الوالدين</strong> (فقط عند ربط هاتفين برمز): معرّف الهاتفين، واسم الطفل إن كُتب، والأعداد اليومية للكلمات والمشاهد والمواقع وحدود التطبيقات، وأي حماية أُوقفت ومتى، وآخر اتصال. لا يراها إلا هاتف الوالد المرتبط، ولا تُرسل أسماء الفيديوهات أو الكلمات أو المواقع. تُحذف كلها عند إنهاء الربط، لذا أنهِ الربط قبل حذف التطبيق.</li>
 <li><strong>الأصوات:</strong> بصمة الجهاز وقيمة التصويت والوقت، ولا يمكن لمستخدمين آخرين قراءتها.</li>
 </ul>
 <h3>بيانات تبقى على الهاتف</h3>
-<p>الإعدادات والفئة العمرية وتفضيلات الفئات وملخّص أحادي الاتجاه لرمز PIN، وقائمة "الأحداث الأخيرة" (مع عنوان الفيديو واسم الحساب)، وقائمة الحسابات المحظورة ولغة التطبيق، ونماذج الكلام المنزّلة. أما الصوت الملتقط عند تشغيل "استماع الذكاء الاصطناعي" فيُحوَّل إلى نص على الهاتف ويُحذف فورًا ولا يُرسل.</p>
+<p>الإعدادات والفئة العمرية وتفضيلات الفئات وملخّص أحادي الاتجاه لرمز PIN، وقائمة "الأحداث الأخيرة" (مع عنوان الفيديو واسم الحساب)، وقائمة الحسابات المحظورة ولغة التطبيق، والقنوات الموثوقة، وحدود التطبيقات ومدة استخدامها، وآخر الكلمات المحجوبة، ونماذج الكلام المنزّلة. أما الصوت الملتقط عند تشغيل "استماع الذكاء الاصطناعي" فيُحوَّل إلى نص على الهاتف ويُحذف فورًا ولا يُرسل. وتُفحص صورة الشاشة على الهاتف نحو مرتين في الثانية أثناء تشغيل الميزة نفسها، ثم تُحذف فورًا ولا تُحفظ ولا تُرسل.</p>
 <h3>الأذونات</h3>
-<p>خدمة إمكانية الوصول (فقط عند تفعيل "دعم Instagram وTikTok") لقراءة اسم الحساب ووصف الفيديو الظاهر في تطبيقات الفيديو القصير فقط، وللانتقال إلى الفيديو التالي عند وجوب تخطي مشهد، دون قراءة أي شيء في التطبيقات الأخرى أو حفظ ما يُقرأ؛ الوصول إلى الإشعارات لمعرفة الفيديو الجاري وثانيته دون قراءة محتوى الإشعارات؛ الظهور فوق التطبيقات لتغطية المشاهد؛ الخدمة الأمامية لاستمرار الحماية؛ التقاط الشاشة/الصوت والميكروفون فقط عند تشغيل "استماع الذكاء الاصطناعي" وبموافقة في كل مرة؛ الإنترنت لتبادل العلامات وتنزيل النماذج؛ التشغيل عند الإقلاع لاستعادة الحماية.</p>
+<p>خدمة إمكانية الوصول (فقط عند تفعيل "دعم Instagram وTikTok") لقراءة اسم الحساب ووصف الفيديو الظاهر في تطبيقات الفيديو القصير فقط، وللانتقال إلى الفيديو التالي عند وجوب تخطي مشهد، دون قراءة أي شيء في التطبيقات الأخرى أو حفظ ما يُقرأ؛ الوصول إلى الإشعارات لمعرفة الفيديو الجاري وثانيته دون قراءة محتوى الإشعارات؛ الظهور فوق التطبيقات لتغطية المشاهد؛ الخدمة الأمامية لاستمرار الحماية؛ التقاط الشاشة/الصوت والميكروفون فقط عند تشغيل "استماع الذكاء الاصطناعي" وبموافقة في كل مرة؛ إذن VPN فقط عند تفعيل حجب مواقع البالغين لتصفية أسماء المواقع، دون مرور بقية حركة الإنترنت عبره؛ مشرف الجهاز فقط عند تفعيل الحماية من الحذف؛ الوصول إلى بيانات الاستخدام فقط عند وضع حد لتطبيق، ولا تغادر هذه المعلومات الهاتف؛ الإنترنت لتبادل العلامات وتنزيل النماذج؛ التشغيل عند الإقلاع لاستعادة الحماية.</p>
 <h3>الأطراف الثالثة والأطفال</h3>
-<p>تُخزَّن العلامات في Supabase، وتُنزَّل نماذج Vosk من alphacephei.com عند الطلب فقط. لا يحتوي التطبيق على أدوات إعلانات أو تحليلات أو تتبّع. صُمّم التطبيق ليستخدمه الوالدان، ولا يجمع أي معلومات شخصية من الأطفال.</p>
-<h3 id="hazf-alhisab">حذف الحساب والبيانات</h3>
-<p>لحذف الحساب الذي أُنشئ عبر تسجيل الدخول بـ Google وبياناته، أرسل رسالة من عنوان Google نفسه إلى <a href="mailto:yuritrantech@gmail.com">yuritrantech@gmail.com</a> بعنوان "حذف حساب PureFrame". تُنفَّذ الطلبات خلال 30 يومًا. <strong>يُحذف:</strong> سجل الحساب (الاسم والبريد ومعرّف Google) والأصوات وربط الجهاز. <strong>يبقى:</strong> العلامات التي أضفتها للمجتمع بعد إزالة ارتباطها بك.</p>
+<p>تُخزَّن العلامات في Supabase، وتُنزَّل نماذج Vosk من alphacephei.com عند الطلب فقط، وتُنزَّل نماذج الكلام المتقدمة من huggingface.co تلقائيًا عبر Wi-Fi أو عند الطلب. وعند تفعيل حجب مواقع البالغين، تُرسل أسماء المواقع مشفّرةً إلى خدمة العائلة من Cloudflare، ولا يحفظها PureFrame. لا يحتوي التطبيق على أدوات إعلانات أو تحليلات أو تتبّع. صُمّم التطبيق ليستخدمه الوالدان، ولا يطلب من الأطفال بريدًا إلكترونيًا أو موقعًا أو بيانات اتصال. ويمكن للوالد كتابة اسم الطفل عند الربط.</p>
 <h3>الحذف والتواصل</h3>
-<p>حذف التطبيق يمحو جميع البيانات على الهاتف. لطلب حذف الأصوات المرتبطة بمعرّفك المجهول: <a href="mailto:yuritrantech@gmail.com">yuritrantech@gmail.com</a></p>
+<p>حذف التطبيق يمحو جميع البيانات على الهاتف. يمكنك حذف حسابك وبياناتك على الخادم من الإعدادات ← الحساب ← "حذف الحساب والبيانات"، أو من <a href="delete-account.html">صفحة الحذف</a>. تبقى العلامات التي صوّت عليها آخرون دون ارتباط بك. للتواصل: <a href="mailto:yuritrantech@gmail.com">yuritrantech@gmail.com</a></p>
 </section>
 </main>
 <script>{for(const c of document.querySelectorAll(".stack td")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}</script>
