@@ -1,0 +1,51 @@
+/* CarPulse sitesi. Renkler uygulamanın temasından: amber, grafit, açık gri. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f9,#15181b);--ink:light-dark(#16191c,#ece8e1);--soft:light-dark(#545c64,#9da5ad);--line:light-dark(#d6dbdf,#2b3136);--panel:light-dark(#e9ecee,#1f2327);--amber:#ffa62b;--on:#1f1300;--link:light-dark(#8f4207,#ffb95a);--stop:light-dark(#b52d22,#ff8a7f);--soon:light-dark(#8f4207,#ffb95a);--ok:light-dark(#2f6b3c,#94c9a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.code{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.08;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:32px;margin-bottom:14px}h3{font-size:22px;margin-bottom:5px}
+p{margin:0 0 12px;max-width:66ch}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding-inline:20px}
+.band{background:var(--amber);color:var(--on)}.band a{color:var(--on)}.band :focus-visible{outline-color:var(--on)}
+nav{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding-block:14px}
+nav a{padding-block:10px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .brand{display:flex;gap:10px;align-items:center;font-size:20px;margin-right:auto}nav img{border-radius:9px}
+section{padding-block:52px}section+section{border-top:1px solid var(--line)}
+/* giriş: OBD soketi biçiminde arama */
+.hero{padding-block:26px 56px}.hero p{font-size:19px;margin-top:14px}
+.port{margin-top:28px;background:#101214;color:#ece8e1;padding:26px 6%;clip-path:polygon(0 0,100% 0,95% 100%,5% 100%);display:grid;gap:18px}
+.pins{display:grid;grid-template-columns:repeat(8,1fr);gap:5%}.pins i{height:16px;max-width:44px;width:100%;margin:auto;background:#c9a45c;border-radius:2px}
+.port form{display:flex;gap:10px;padding-inline:3%}
+.port input{flex:1;height:64px;border:0;border-radius:4px;background:#f7f8f9;color:#16191c;padding:0 18px;font:700 32px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.port input::placeholder{color:#6b737b}
+button{height:64px;border:0;border-radius:4px;background:var(--amber);color:var(--on);font:600 18px Barlow,sans-serif;padding:0 26px;cursor:pointer}
+.hint{font-size:15px!important}
+#out:not(:empty){margin-top:22px;background:var(--bg);color:var(--ink);padding:24px;border-radius:4px}#out a{color:var(--link)}#out .code{font-size:44px}
+.v{font-weight:600}.stop{color:var(--stop)}.soon{color:var(--soon)}.ok{color:var(--ok)}
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px;list-style:none;padding:0;margin:0}
+.guides li{border-top:1px solid var(--line)}.guides a{display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:baseline;padding:14px 0;color:inherit;text-decoration:none}.guides a:hover span{text-decoration:underline}.guides .code{font-size:26px}
+/* kodsuz kartlar */
+.guides.plain a{grid-template-columns:1fr;gap:2px}.guides.plain b{font-size:19px}.guides.plain span{color:var(--soft)}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:19px}
+.row{display:grid;grid-template-columns:82px minmax(0,1fr) minmax(0,1.3fr);gap:6px 20px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}.row .code{font-size:22px}.row span:last-child{color:var(--soft)}
+/* rehber */
+.top{padding-block:22px 44px}.top .code{font-size:clamp(84px,17vw,176px);line-height:.86;letter-spacing:-.01em}.top h1{font-size:clamp(28px,4vw,40px);margin-top:14px}.top p{font-size:20px;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}
+.drive{border-block:3px solid currentColor;padding:20px 0}.drive p{color:var(--ink)}.drive h2{color:inherit}
+.steps{padding-left:26px;margin:0}.steps li{padding:0 0 18px 8px}.steps li::marker{font:700 22px "Barlow Condensed",sans-serif;color:var(--link)}.steps p{color:var(--soft)}
+.app{background:var(--panel)}.app .two{align-items:center}.app img.shot{width:min(100%,270px);height:auto;border-radius:18px;display:block;margin:auto}
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin-block:20px 14px}.stores a{background:var(--amber);color:var(--on);font-weight:600;text-decoration:none;padding:14px 22px;border-radius:4px}.stores a:hover{filter:brightness(1.07)}
+.small{font-size:15px;color:var(--soft)}
+.tool{background:var(--panel);padding:24px;border-radius:4px;margin-top:24px}.tool .in{display:flex;gap:18px;flex-wrap:wrap}.tool label{display:grid;gap:6px;font-weight:600;flex:1 1 180px}
+.tool input{height:52px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);font:600 20px Barlow,sans-serif;padding:0 14px}
+.tool output{display:block;margin-top:18px;font-size:18px;font-weight:600;min-height:3.2em}
+.traces{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0 0}.traces svg{width:100%;display:block;background:#101214;border-radius:4px}.traces figure{margin:0}.traces figcaption{font-size:15px;margin-top:8px}
+.lights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:0 48px}.lights article{display:grid;grid-template-columns:64px 1fr;gap:18px;border-top:1px solid var(--line);padding:20px 0}
+.lights svg{width:64px;height:64px;background:#101214;border-radius:4px;padding:9px}.red{color:#ff5a4d}.amber{color:#ffa62b}.info{color:#4fc27a}
+footer{border-top:1px solid var(--line);padding-block:28px 48px}
+@media(max-width:760px){nav{gap:0 18px;font-size:16px}nav .brand{width:100%}.guide>div:last-child{order:-1}.two{grid-template-columns:1fr;gap:36px}.row{grid-template-columns:66px 1fr}.row span:last-child{grid-column:2}.port{clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);padding-inline:18px}.port form{flex-wrap:wrap;padding:0}.port input{flex:1 1 100%}.port button{width:100%;height:54px}.pins i{height:12px}section{padding-block:40px}}
+@media(max-width:480px){.traces{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
